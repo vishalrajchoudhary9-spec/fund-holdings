@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; style-src 'self' 'unsafe-inline'">
+<title>Fund Holdings Compare</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!--app-start-->
+<header class="top">
+  <div class="wrap">
+    <button id="back" class="back" hidden aria-label="Go back">&#8592;</button>
+    <div class="brand">
+      <h1>Fund Holdings Compare</h1>
+      <p id="status">Loading holdings…</p>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="view" tabindex="-1"></main>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#funds" data-tab="funds">Funds</a>
+    <a href="#compare" data-tab="compare">Compare<span id="count" class="badge" hidden></span></a>
+    <a href="#stocks" data-tab="stocks">Stocks</a>
+    <a href="#updates" data-tab="updates">Updates</a>
+  </div>
+</nav>
+<div id="toast" role="status" hidden></div>
+<!--app-end-->
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "version": "7c34ab573accec1a",
+ "built_at": "2026-11-27T09:20:56+00:00",
+ "latest_as_of": "2026-11-15",
+ "latest_month_end": "2026-10-31",
+ "funds_listed": 2123,
+ "funds_with_holdings": 2107,
+ "funds_failing_total_check": 9,
+ "stocks": 2111,
+ "bytes": 4800679,
+ "source_commit": "7def471395adcb017c134a71637886eca8144645"
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Fund Holdings Compare</string>
+    <string name="title_activity_main">Fund Holdings Compare</string>
+    <string name="package_name">com.vishal.fundholdings</string>
+    <string name="custom_url_scheme">com.vishal.fundholdings</string>
+</resources>

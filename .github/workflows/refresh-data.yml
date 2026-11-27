@@ -1,0 +1,62 @@
+name: Refresh holdings and publish
+
+# Runs every morning (08:07 IST), on every push to main, and on demand.
+on:
+  schedule:
+    - cron: "37 2 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find the published address
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Build holdings data (stops here if the source looks broken)
+        run: python pipeline/build.py --previous-url "${{ steps.pages.outputs.base_url }}/data/manifest.json"
+      - name: Save new data in the repository
+        run: |
+          if git diff --quiet -- www/data/holdings.json; then
+            echo "No new holdings"
+            git checkout -- www/data/manifest.json
+          else
+            git config user.name "holdings-bot"
+            git config user.email "holdings-bot@users.noreply.github.com"
+            git add www/data
+            git commit -m "Holdings update $(date -u +%F)"
+            git push
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Alert if the source has gone quiet
+        run: |
+          python - <<'PY'
+          import datetime as dt, json, sys
+          m = json.load(open("www/data/manifest.json"))
+          age = (dt.date.today() - dt.date.fromisoformat(m["latest_month_end"])).days
+          print("Latest month-end:", m["latest_month_end"], f"({age} days old)")
+          sys.exit("Holdings are more than 50 days old. Check the data source." if age > 50 else 0)
+          PY
